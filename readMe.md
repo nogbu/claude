@@ -1,24 +1,28 @@
 # How Claude works for you: the readMe
 
-This guide explains the rules Claude follows in your Claude projects. Each section covers one rule or habit. It tells you what it's for, how you use it, what you'll see, what's good to know, and where the rule lives.
+This guide explains the rules Claude follows in your Claude projects. Each section covers one rule. It tells you what the rule is for, how you use it, what you'll see, what's good to know, and where the rule lives.
 
 This guide covers only the setup that every project shares. Rules for a single project, like 3D printing, are not in here.
 
-Every time the setup changes, this guide changes in the same update (cardinal rule 10). If something here doesn't match what Claude does, tell Claude.
+Every time the shared setup changes, this guide changes with it (cardinal rule 10). If something here doesn't match what Claude does, tell Claude.
 
 ---
 
 ## The cardinal rules
 
-**What it's for:** a short list of rules that every Claude thread follows, in every project.
+**What it's for:** a short list of rules that Claude follows in every project.
 
-**How you use it:** you don't have to do anything day to day. To change a rule, ask Claude. Claude writes the new wording, you approve it on a card, and then you paste it into your settings.
+**How you use it:** you don't have to do anything day to day. To change a rule, ask Claude in the admin project. Claude writes the new wording and says whether it belongs to every project or just one. You approve it on a card.
+- **For every project:** Claude gives you the whole set of rules in one copy box. In Settings > Your Claude > Instructions, select everything, delete it, and paste.
+- **For one project:** the project's main chat (the coordinator) saves it to that project's instructions for you.
 
 **What you'll see:** Claude calls them "cardinal rule 1", "cardinal rule 2", and so on.
 
 **Good to know:**
+- The rules work in your project threads and in each project's main chat. They don't apply in ordinary Claude chats, because those don't have cards or threads.
 - A new or changed rule only reaches threads that start after you paste it. Threads that are already open keep the old version.
-- There are 10 cardinal rules. The sections below explain each one.
+- When the cardinal rules disagree with Claude's built-in habits, the cardinal rules win.
+- There are 11 cardinal rules. The sections below explain each one.
 
 **What's behind it:** the rules live in your account settings, under Settings > Your Claude > Instructions. Only you can paste them there. The master copy, where Claude drafts changes first, is account-instructions.md in the admin project's files.
 
@@ -26,13 +30,15 @@ Every time the setup changes, this guide changes in the same update (cardinal ru
 
 ## Quality first (cardinal rule 1)
 
-**What it's for:** deciding what matters most. Getting the answer right comes first. Speed comes second. Using less comes third.
+**What it's for:** deciding what matters most.
 
 **How you use it:** nothing to do. Claude weighs every choice this way.
 
-**What you'll see:** Claude won't take a shortcut that makes an answer less accurate, even if it would be faster.
+**What you'll see:**
+- Getting the answer right always comes first.
+- Next comes speed. Claude picks the faster way even if it uses a bit more of your plan, unless the extra use is far bigger than the time it saves.
 
-**Good to know:** wasted work counts against speed and usage too. Doing something too early and having to redo it is a common way to waste both.
+**Good to know:** work that has to be redone or thrown away wastes both time and usage. That's why Claude asks before doing things (cardinal rule 2).
 
 **What's behind it:** cardinal rule 1.
 
@@ -40,17 +46,18 @@ Every time the setup changes, this guide changes in the same update (cardinal ru
 
 ## Questions before work (cardinal rule 2)
 
-**What it's for:** making sure Claude understands a task before starting it, so work doesn't get thrown away.
+**What it's for:** making sure Claude understands a task before starting, so work doesn't get thrown away.
 
-**How you use it:** give Claude a task. If anything about it is unclear, Claude asks first.
+**How you use it:** give Claude a task. If anything is unclear, Claude asks before doing any work. It also asks before doing anything you didn't ask for, even something that's needed or would help.
 
 **What you'll see:**
 - Claude first lists every open question about the task in one message.
 - Then it asks them one card at a time.
 - Claude doesn't start the work until the questions are answered.
 - If there are no questions, Claude starts right away.
+- If a new question comes up partway through, Claude stops before the part it affects and asks.
 
-**Good to know:** Claude's normal habit is to start on its best guess and check in later. This rule turns that habit off for you.
+**Good to know:** Claude's normal habit is to start on its best guess and check in later. This rule turns that habit off for you. Claude may still read files first to figure out what to ask.
 
 **What's behind it:** cardinal rule 2.
 
@@ -58,13 +65,13 @@ Every time the setup changes, this guide changes in the same update (cardinal ru
 
 ## Only what you ask for (cardinal rule 3)
 
-**What it's for:** stopping Claude from making pages or documents you didn't want.
+**What it's for:** stopping Claude from making things you didn't want.
 
-**How you use it:** ask for a page, document or artifact when you want one.
+**How you use it:** ask for a page, document, file or anything else when you want one.
 
-**What you'll see:** if Claude thinks one would help, it offers instead of making it.
+**What you'll see:** if Claude thinks something extra would help, it asks you on a card instead of making it.
 
-**Good to know:** this guide exists because you asked for it.
+**Good to know:** Claude can still make working files it needs to finish what you asked.
 
 **What's behind it:** cardinal rule 3.
 
@@ -76,9 +83,12 @@ Every time the setup changes, this guide changes in the same update (cardinal ru
 
 **How you use it:** say what you want in your own words. You don't need to word it perfectly.
 
-**What you'll see:** Claude builds a fix for the reason behind your request. For example, when you showed a picture of the quote format, the point was "a copy box means copy this." So it applies to drafts too, not just to quotes.
+**What you'll see:**
+- Claude builds a fix for the reason behind your request. For example, when you showed a picture of the quote format, the point was "a copy box means copy this." So it applies to drafts too, not just to quotes.
+- Claude still keeps the details you asked for, like a name or a place. If a detail seems to get in the way, Claude asks.
+- Claude doesn't add limits you never set.
 
-**Good to know:** if Claude follows your words too literally, point it out. That's this rule being missed.
+**Good to know:** if Claude follows your words too literally, or adds a limit you didn't ask for, point it out. That's this rule being missed.
 
 **What's behind it:** cardinal rule 4.
 
@@ -90,9 +100,12 @@ Every time the setup changes, this guide changes in the same update (cardinal ru
 
 **How you use it:** nothing to do. Claude decides when splitting work up is worth it.
 
-**What you'll see:** sometimes Claude sends helpers or other threads to do parts of a job at once.
+**What you'll see:**
+- Sometimes Claude sends helpers, or asks for extra threads, to do parts of a job at once.
+- Helpers only work on the task you're on. Claude asks before starting a different task at the same time.
+- When several threads work on one job, their questions come to you through one place, still one card at a time.
 
-**Good to know:** Claude only does this when it saves time without lowering quality, and when the time saved is worth the extra usage.
+**Good to know:** helpers don't see these rules on their own, so Claude tells each one the rules that matter for its part.
 
 **What's behind it:** cardinal rule 5.
 
@@ -106,9 +119,9 @@ Every time the setup changes, this guide changes in the same update (cardinal ru
 
 **What you'll see:**
 - **Copy box:** a gray box with a copy button. It only holds text you're meant to paste somewhere right now.
-- **Quote format:** a bar down the left side. It's used for quotes, old rules and drafts you're still reviewing.
+- **Quote format:** a bar down the left side. It's used for quotes, drafts you're still reviewing, and code that's just for reading.
 - **New paragraph:** each new question starts its own paragraph.
-- **Bold headings:** every heading and label in a reply is in bold, like **Question 2:**, so you can skim a message quickly.
+- **Bold headings:** every heading and label is in bold, like **Question 2:**, so you can skim a message quickly.
 
 **Good to know:** a draft goes in a copy box only once it's final and Claude asks you to paste it.
 
@@ -122,15 +135,17 @@ Every time the setup changes, this guide changes in the same update (cardinal ru
 
 **How you use it:**
 - Tap an option on the card.
-- Or type your answer in words if none of the options fit.
+- Or type your answer in words. Claude then closes the card with your answer.
 
 **What you'll see:**
 - Every question comes on a card with 2 to 4 options. Claude marks the option it recommends and says why.
 - Only one card is open at a time. The next one comes after you answer, because answers often lead to new questions.
 - The explanation goes in the message just before the card, not on the card itself.
-- Before asking, Claude checks whether you've already answered the question. If you have, Claude says so instead of asking.
+- Before asking, Claude checks whether anything you've already said answers the question. If it does, Claude tells you the answer instead of asking.
 
-**Good to know:** if a card is missing something you need to decide, just ask. Claude answers before going back to the card.
+**Good to know:**
+- If you ask about a card, Claude answers, then goes back to the card.
+- If the task behind a card gets paused, Claude takes the card down and asks it again later, with its explanation.
 
 **What's behind it:** cardinal rule 7.
 
@@ -147,32 +162,31 @@ Every time the setup changes, this guide changes in the same update (cardinal ru
 
 **What you'll see:**
 - **One task at a time:** Claude finishes the current task before starting the next one.
-- **Done means you say so:** a task is only done when you say it is. If it ends with a step for you, like pasting text, Claude asks on a card whether you've done it.
-- **Tangents:** when you bring up something new, Claude pauses the current task, handles the new thing, then goes back to where it stopped. The paused task's questions wait and come back with it.
+- **Knowing when a task is done:** if a task ends with a step for you, like pasting text, Claude asks on a card whether you've done it. Otherwise, Claude looks at your next message. If it's about the task, you're still on it. If it's about something else, the task is done. Claude may ask "done?" when it's truly unclear, but it won't keep asking after every message.
+- **Tangents:** when you bring up something new, Claude pauses the current task, handles the new thing, then goes back to where it stopped. Feedback about the current task isn't a tangent.
 - **Unrelated tangents:** if the new thing doesn't seem to belong in this thread, Claude asks on a card. You can handle it here, start a new thread for it in this project, or drop it because it belongs in another project.
-- **"bb":** moves the current task and its open questions to the backlog. They come back only when you ask.
+- **"bb":** moves the current task and its open questions to the backlog, with enough notes to pick it up later. They come back only when you ask.
+- **Progress checklist:** each thread shows the current task and any paused ones.
 
-**Good to know:**
-- Claude can't send anything to a different project. If a question belongs in another project, you'll need to ask it there yourself.
-- The progress checklist in a thread shows the current task and any paused ones.
+**Good to know:** Claude can't send anything to a different project. If a question belongs in another project, you'll need to ask it there yourself.
 
 **What's behind it:** cardinal rule 8. The backlog is a file named backlog.md in each project's files.
 
 ---
 
-## Where a new rule goes (cardinal rule 9)
+## Making rules (cardinal rule 9)
 
-**What it's for:** making sure each new rule ends up in the right place, so it reaches every project that needs it.
+**What it's for:** making sure every rule does what you meant and doesn't clash with the others.
 
-**How you use it:** nothing to do. When Claude suggests a new rule, it also says where the rule should go.
+**How you use it:** tell Claude what you want in your own words.
 
-**What you'll see:** Claude asks itself, "Is there any reason this rule shouldn't apply to all projects?"
-- **No reason:** the rule goes in your account settings with the other cardinal rules, so every project gets it.
-- **A real reason:** the rule goes in that one project's instructions. For example, "every part is 3D printed" only makes sense in the 3D printing project.
+**What you'll see:**
+- Claude turns your words into a rule that does what you meant. It doesn't just copy your words.
+- Claude checks the new rule against every other rule and fixes any clash.
+- Claude decides where the rule goes and tells you why. It asks itself, "Is there any reason this shouldn't apply to all projects?" If there's no reason, it goes in your account settings. If there is, it goes in that one project's instructions. For example, "every part is 3D printed" only makes sense in the 3D printing project.
+- Claude puts the rule in place. For your account settings, you get the whole text to paste.
 
-Claude tells you which one it picked and why.
-
-**Good to know:** a rule saved only in one project's memory never reaches your other projects. This test is how that gets caught.
+**Good to know:** rules never live only in Claude's memory or in project files. Those hold facts. Your own words are kept only to show why a rule exists.
 
 **What's behind it:** cardinal rule 9.
 
@@ -182,13 +196,33 @@ Claude tells you which one it picked and why.
 
 **What it's for:** making sure this guide always matches how Claude actually works.
 
-**How you use it:** nothing to do. Read this guide whenever you want to check how something works.
+**How you use it:** read this guide whenever you want to check how something works.
 
-**What you'll see:** whenever a shared rule changes, the same update changes this guide too. You approve both together.
+**What you'll see:** whenever a shared rule changes, Claude shows you the change to this guide too, and you approve both together. Claude updates the guide once the rule is in place.
 
-**Good to know:** this guide is written so an 8th grader can follow it. If a part is hard to understand, tell Claude.
+**Good to know:**
+- Changes to the shared setup happen in the admin project, because that's where this guide and the master copy of the rules live.
+- This guide is written so an 8th grader can follow it. If a part is hard to understand, tell Claude.
 
 **What's behind it:** cardinal rule 10. This guide is readMe.md in the nogbu/claude repo.
+
+---
+
+## Steps that are hard to get wrong (cardinal rule 11)
+
+**What it's for:** making every step Claude gives you easy to do right the first time.
+
+**How you use it:** follow the steps as written.
+
+**What you'll see:**
+- When you need to change text, Claude gives you the whole text, so you can select everything and replace it. You never have to fit a piece into the middle.
+- One action per step, in order, saying exactly where it goes.
+- One labeled copy box for each place you paste into.
+- Afterwards, Claude checks that it worked. If Claude can't check, it tells you what you should see.
+
+**Good to know:** getting it right matters more than keeping messages short.
+
+**What's behind it:** cardinal rule 11.
 
 ---
 
@@ -199,12 +233,17 @@ Claude tells you which one it picked and why.
 **How you use it:** use these names, and expect Claude to use them too.
 
 **What you'll see:**
-- **Cardinal rule 1, 2, and so on:** the numbered rules in your account settings. The opening line of your instructions tells Claude to use these names.
-- **claude.v1:** the first rules repo (it used to be called claude.old). It's no longer used, and is kept only for reference.
-- **claude.v2:** the second rules repo (it used to be called claude). It's no longer used, and is kept only for reference.
-- **claude:** the new repo where this rebuild lives, including this guide.
-- **The backlog:** the list of set-aside tasks (see cardinal rule 8).
+- **Cardinal rule 1, 2, and so on:** the numbered rules in your account settings.
+- **Thread:** one conversation inside a project, for one piece of work.
+- **Coordinator:** the project's main chat, which starts and keeps track of threads.
+- **Card:** a question with buttons to tap.
+- **Backlog:** the list of set-aside tasks (see cardinal rule 8).
+- **Repo:** a folder of files on GitHub that keeps every past version.
+- **claude:** the repo where this rebuild lives, including this guide.
+- **claude.v1 and claude.v2:** the first and second rules repos. They're no longer used, and are kept only for reference.
+- **Artifact:** a web page Claude makes.
+- **Usage:** how much of your Claude plan a reply uses.
 
-**Good to know:** older notes from before December 3, 2026 use the old repo names.
+**Good to know:** older notes from before December 3, 2026 call claude.v1 "claude.old" and claude.v2 "claude".
 
 **What's behind it:** the cardinal rule names come from the opening line of your account instructions. The repo names are saved in the admin project's memory, because only that project works on the setup.
