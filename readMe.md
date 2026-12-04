@@ -108,6 +108,7 @@ Every time the setup changes, this guide changes in the same update (cardinal ru
 - **Copy box:** a gray box with a copy button. It only holds text you're meant to paste somewhere right now.
 - **Quote format:** a bar down the left side. It's used for quotes, old rules and drafts you're still reviewing.
 - **New paragraph:** each new question starts its own paragraph.
+- **Bold headings:** every heading and label in a reply is in bold, like **Question 2:**, so you can skim a message quickly.
 
 **Good to know:** a draft goes in a copy box only once it's final and Claude asks you to paste it.
 
