@@ -22,7 +22,7 @@ Every time the shared setup changes, this guide changes with it (cardinal rule 1
 - The rules work in your project threads and in each project's main chat. They don't apply in ordinary Claude chats, because those don't have cards or threads.
 - A new or changed rule only reaches threads that start after you paste it. Threads that are already open keep the old version.
 - When the cardinal rules disagree with Claude's built-in habits, the cardinal rules win.
-- There are 11 cardinal rules. The sections below explain each one.
+- There are 12 cardinal rules. The sections below explain each one.
 
 **What's behind it:** the rules live in your account settings, under Settings > Your Claude > Instructions. Only you can paste them there. The master copy, where Claude drafts changes first, is account-instructions.md in the admin project's files.
 
@@ -226,6 +226,29 @@ Every time the shared setup changes, this guide changes with it (cardinal rule 1
 
 ---
 
+## Walkthroughs (cardinal rule 12)
+
+**What it's for:** guiding you through a list, plan or set of steps one at a time, so nothing gets missed.
+
+**How you use it:** say "walk me through it". It also kicks in whenever you and Claude go through several items one at a time, like a review.
+
+**What you'll see:**
+- **Step by step:** each step starts with a bold "Step 3 of 8" line, so you always know where you are. Tiny steps with nothing to decide, like "open Settings" and then "click Save", can share a message.
+- **What and why:** two or three plain sentences on what the step changes for you, before any detail.
+- **Questions first:** if a step has questions that could change it, Claude asks them one card at a time before giving you the rest of the step.
+- **Where, Exact values and Check:** where it goes or how to do it, the exact text or setting, and what you should see if it worked. These only show up when the step has them.
+- **Confirming:** if a step has something for you to do, a card asks you to confirm it's done. Claude moves on only after that.
+- **Explanations:** if a step is only something to understand, Claude just explains it.
+
+**Good to know:**
+- Claude looks into every step before step 1, so the count and order are right. It writes each step only when its turn comes, so your earlier answers can still change it.
+- If an answer adds, drops or changes a later step, Claude updates it, fixes the step count, and tells you what changed.
+- Claude saves each thing you agree on right away, so it isn't lost if the thread gets long.
+
+**What's behind it:** cardinal rule 12. It replaces the old walkthrough skill from claude.v1.
+
+---
+
 ## Names
 
 **What it's for:** making sure you and Claude mean the same thing.
@@ -237,6 +260,7 @@ Every time the shared setup changes, this guide changes with it (cardinal rule 1
 - **Thread:** one conversation inside a project, for one piece of work.
 - **Coordinator:** the project's main chat, which starts and keeps track of threads.
 - **Card:** a question with buttons to tap.
+- **Walkthrough:** going through steps one at a time (see cardinal rule 12).
 - **Backlog:** the list of set-aside tasks (see cardinal rule 8).
 - **Repo:** a folder of files on GitHub that keeps every past version.
 - **claude:** the repo where this rebuild lives, including this guide.
