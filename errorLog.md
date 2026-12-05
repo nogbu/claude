@@ -21,3 +21,4 @@ Misses Nwani corrected, one line each (cardinal rule 9). Check here for repeat f
 | 2026-12-05 | admin | 4 | Named the plugin zip without the name.version convention (claude.v1 style). |
 | 2026-12-05 | admin | 8 (gap) | Gave the handoff continuation thread a new title ("Back the cardinal rules with kernel checks") instead of the original thread's name. |
 | 2026-12-05 | admin | 8 | Kept answering Nwani's thread-title questions briefly and re-posting the kernel card, instead of pausing kernel and treating the title as the task. |
+| 2026-12-05 | admin | 8 | Treated the thread-name task as done after each rename (pg.2, then the "Repo v3 pg.4" choice) and moved on, though Nwani's messages were still about it. Repeat of the done-too-early pattern. |
