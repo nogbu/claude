@@ -150,6 +150,7 @@ Every time the shared setup changes, this guide changes with it (cardinal rule 1
 
 **Good to know:**
 - If the task behind a card goes to the backlog, Claude takes the card down and posts it again when the task comes back.
+- The kernel plugin backs two of these with code: it stops a second card while one is open, and it catches a card that isn't the last thing posted.
 
 **What's behind it:** cardinal rule 7.
 
@@ -319,23 +320,26 @@ Every time the shared setup changes, this guide changes with it (cardinal rule 1
 **What it's for:** backing the cardinal rules with code, so they work even when Claude would forget them. It's the one plugin for the whole setup. New checks get added to it as new versions, not as new plugins.
 
 **How you use it:** nothing day to day. When there's a new version, Claude attaches the file in the thread and gives you the steps:
-- Download the file. It's named like kernel.v0.1.1.zip, with the version in the name.
+- Download the file. It's named like kernel.v0.2.0.zip, with the version in the name.
 - On claude.ai/customize/plugins, delete the old kernel plugin.
 - Upload the new file, and turn it on.
-- Check that kernel shows the new version.
+- Check that kernel shows the new version. A new upload can take a few minutes to reach Claude.
 
-**What you'll see:** nothing in Claude's replies. What it does right now (version 0.1.1):
-- Every time you send a message, it tells Claude how full the thread is. Compaction starts at about 400k tokens (a token is about three quarters of a word). On a thread's first message the size shows as unknown, which is normal.
-- At about 300k it warns Claude to plan a handoff to a fresh thread (cardinal rule 8). At about 350k it tells Claude to hand off right away. It also checks after Claude's own steps, not just when you write.
-- Just before a compaction, it tells the step that writes the summary to keep your words, wordings waiting for approval, and open cards exactly as they were.
-- Right after a compaction, it reminds Claude to look up exact wording in the full conversation, not the summary.
+**What you'll see:** mostly nothing, because kernel talks to Claude, not to you. What it does right now (version 0.2.0):
+- **Thread size:** every time you send a message, it tells Claude how full the thread is. Threads and the main chat no longer keep their conversation on disk, so kernel keeps its own count and calls it an estimate. Compaction starts at about 400k tokens (a token is about three quarters of a word). At about 300k it tells Claude to plan a handoff to a fresh thread (cardinal rule 8).
+- **One card at a time:** if Claude tries to post a second card while one is still open, kernel stops it. Claude has to close the first card before it can post another.
+- **Cards stay last:** if Claude posts something after an open card and then tries to stop, kernel sends it back, once, to take the card down and post it again below.
+- **The reviewer:** before each reply or card reaches you, Claude Opus checks it against all 15 cardinal rules, using the recent conversation. If it finds a break, the reply doesn't go out. Claude gets the reason and fixes the reply first. Each check adds about 8 seconds, and up to about 15.
+- **Compaction:** just before a compaction, it tells the step that writes the summary to keep your words, wordings waiting for approval, and open cards exactly as they were. Right after, it reminds Claude to look up exact wording in the full conversation, not the summary.
 
 **Good to know:**
-- It works in every project, in threads and in each project's main chat. The main chat doesn't keep its conversation on disk, so kernel can't measure it, warn it early, or remind it afterwards. The before-compaction step still applies there.
-- If kernel's line is missing, Claude tells you, because that usually means the plugin is off.
-- It runs a small script and never calls a model, so it uses almost none of your plan.
+- It works in every project, in threads and in each project's main chat.
+- If one of its checks breaks, kernel lets the reply or card through and Claude tells you in one line. If kernel's size line is missing, Claude tells you too, because that usually means the plugin is off.
+- The reviewer uses your plan: one Opus check for each reply or card. The other checks are a small script and use almost none.
+- In testing, the reviewer caught all 20 rule breaks and stopped no good replies. Most of those test cases were rebuilt from past misses, so this first version is a trial. If it stops a good reply, kernel tells Claude to tell you which rule it misread.
+- If the checks ever get in the way in a thread, you can ask Claude to turn them off there.
 
-**What's behind it:** cardinal rule 8 (handoffs) and cardinal rule 9 (backing rules with code). The plugin lives on your account at claude.ai/customize/plugins. Its code and test notes are in the admin project's files, in repo-redesign/kernel/.
+**What's behind it:** cardinal rule 7 (cards), cardinal rule 8 (handoffs) and cardinal rule 9 (backing rules with code). The plugin lives on your account at claude.ai/customize/plugins. Its code, tests and test results are in the admin project's files, in repo-redesign/kernel/.
 
 ---
 
