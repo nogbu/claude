@@ -145,11 +145,11 @@ Every time the shared setup changes, this guide changes with it (cardinal rule 1
 - Only one card is open at a time. The next one comes after you answer, because answers often lead to new questions.
 - The explanation goes in the message just before the card, not on the card itself. It gives you what you need to decide: the evidence, what each option costs and gains, and why Claude recommends one. Just saying what each option means isn't enough.
 - While a card is open, Claude doesn't bring up anything new, even results from helpers working in parallel. They wait until you've answered. If one of them changes the open question, Claude tells you how, then asks again or takes the card down.
-- Anything waiting on you, like a card or a step to do, is always the last thing in the thread. If Claude answers a message from you in between, it posts the card or step again below the answer, with its explanation and any text to paste. You never have to scroll up to find something that's still open.
+- Anything waiting on you, like a card or a step to do, is always the last thing in the thread. If you send a message about the card's task, Claude answers it, then posts the card or step again below the answer, with its explanation and any text to paste. If your message is about anything else, Claude takes the card or step down, handles the new thing, and brings it back once that's done. If Claude isn't sure which, it treats the message as new. You never have to scroll up to find something that's still open.
 - Before asking, Claude checks whether anything you've already said answers the question. If it does, Claude tells you the answer instead of asking.
 
 **Good to know:**
-- If the task behind a card gets paused or goes to the backlog, Claude takes the card down and posts it again when the task comes back.
+- If the task behind a card goes to the backlog, Claude takes the card down and posts it again when the task comes back.
 
 **What's behind it:** cardinal rule 7.
 
@@ -166,7 +166,7 @@ Every time the shared setup changes, this guide changes with it (cardinal rule 1
 
 **What you'll see:**
 - **One task at a time:** Claude finishes the current task before starting the next one.
-- **Knowing when a task is done:** if a task ends with a step for you, like pasting text, Claude asks on a card whether you've done it. Otherwise, Claude goes by your messages. One about the task means you're still on it. One about something else means the task is done. Claude asks "done?" on a card only when its next step depends on the answer and your messages haven't settled it.
+- **Knowing when a task is done:** a task is done only when you say so on a "done?" card, or when your next message after Claude's last step is about something else. Claude finishing its steps doesn't count, and neither does you confirming a step like pasting text. Until then, Claude doesn't call the task done or start anything else. If Claude needs to move on sooner, it asks "done?" on a card, sometimes the same card that asks you to confirm a step. It doesn't ask again after every message.
 - **Tangents:** when you bring up something new, Claude pauses the current task, handles the new thing, then goes back to where it stopped. Feedback about the current task isn't a tangent.
 - **Unrelated tangents:** if the new thing doesn't seem to belong in this thread, Claude asks on a card. You can handle it here, start a new thread for it in this project, or drop it because it belongs in another project.
 - **When the tasks run out:** if the bigger goal still isn't done, Claude lists what's left, including backlog items by name, and asks what to do next on a card. Backlog items still come back only if you pick one. If you reply with something else, that's your answer, and Claude doesn't ask again until the tasks run out again. Claude never sits idle or says nothing is waiting while there's work left toward the goal.
