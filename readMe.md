@@ -174,7 +174,7 @@ Every time the shared setup changes, this guide changes with it (cardinal rule 1
 - **Handoffs:** a thread can only hold so much. Near its limit, it gets "compacted", meaning squeezed into a summary that loses exact wording.
   - Before that, the kernel plugin warns Claude. Claude hands off at the next good stopping point, or right away if kernel says so.
   - Claude takes down any open card, saves a handoff file with everything needed to pick up the work, and has a fresh helper check it against the full conversation.
-  - Then Claude asks on a card to move. The project's main chat starts the fresh thread from the file, and the new thread gets the latest rules.
+  - Then Claude asks on a card to move. The project's main chat starts the fresh thread from the file. The new thread keeps the first thread's name with a page number added, like "Trip plan", then "Trip plan pg.2", then "Trip plan pg.3". It also gets the latest rules.
   - The main chat itself can't move to a new chat, so it saves its own handoff file and points its memory to it.
   - After a compaction, Claude looks up exact wording in the full conversation, not the summary.
 - **Progress checklist:** each thread shows the current task and any paused ones.
