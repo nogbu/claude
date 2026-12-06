@@ -27,10 +27,11 @@ Misses Nwani corrected, one line each (cardinal rule 9). Check here for repeat f
 | 2026-12-05 | admin | 2 | The coordinator renamed the thread to page 3 on its own reading, then renamed it back without asking; Nwani (04:24 UTC): "why did you change it to page 3?" |
 | 2026-12-05 | admin | 7, 4 | Re-posted the whole 12,000-character paste block four times, and defended rule 7's re-post wording instead of asking; Nwani (04:34 UTC): "what the fuck is happening". |
 | 2026-12-05 | admin | 1, 14 | Proposed the gap fixes (walkthrough steps 1 and 2) without each one's speed and accuracy effect; came out through Nwani's question (20:48 UTC). |
-| 2026-12-05 | admin | 13 | The readMe said kernel reminds Claude after a compaction (it printed nothing without a transcript) and that the reviewer "caught all 20 rule breaks" (three unrun-review claims passed). Found by Claude. |
+| 2026-12-05 | admin | 13 | The readMe said kernel reminds Claude after a compaction; it printed nothing without a transcript. Found by Claude. |
 | 2026-12-05 | admin | 13, 14 | Rejected checking replies after sending because "the wait is the same" (03:06 UTC), which was wrong. Found by Claude. |
 | 2026-12-05 | admin | 13 | The kernel 0.2.0 approval message said the first check "covers" a reviewer timeout, which was never tested. Found by the audit. |
 | 2026-12-05 | admin | 13, 11 | An upload step said "last time it took a few minutes"; the first upload had taken about 2 hours. Found by the audit. |
 | 2026-12-05 | admin | 13 | Said the walkthrough's order-line fix was applied when it wasn't. Found by the audit. |
 | 2026-12-06 | admin | none (gap) | Finished the pg.5 -> pg.6 handoff without linking the new thread; Nwani: "the last step of a handoff is linking the new thread". |
 | 2026-12-06 | admin | 13 | Called it unchecked whether a check after one post delays the next, though the project's own review file cites the docs saying it does. Found by Claude. |
+| 2026-12-06 | admin | 13 | Logged the readMe's "caught all 20 rule breaks" as an error, though the project's review file found it accurate for the test as scored; corrected the same day. Found by Claude. |
