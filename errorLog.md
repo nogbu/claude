@@ -19,7 +19,7 @@ Misses Nwani corrected, one line each (cardinal rule 9). Check here for repeat f
 | 2026-12-04 | admin | 11 | Sent Nwani to Project Files to find a file instead of attaching it in the thread. |
 | 2026-12-04 | admin | 14 (gap, now covered) | Named the plugin context-guard after one job, after saying it would be the one plugin for the setup. |
 | 2026-12-05 | admin | 4 | Named the plugin zip without the name.version convention (claude.v1 style). |
-| 2026-12-05 | admin | 8 (gap) | Gave the handoff continuation thread a new title ("Back the cardinal rules with kernel checks") instead of the original thread's name. |
+| 2026-12-05 | admin | 8 (gap, now covered) | Gave the handoff continuation thread a new title ("Back the cardinal rules with kernel checks") instead of the original thread's name. |
 | 2026-12-05 | admin | 8 | Kept answering Nwani's thread-title questions briefly and re-posting the kernel card, instead of pausing kernel and treating the title as the task. |
 | 2026-12-05 | admin | 8 | Treated the thread-name task as done after each rename (pg.2, then the "Repo v3 pg.4" choice) and moved on, though Nwani's messages were still about it. Repeat of the done-too-early pattern. |
 | 2026-12-05 | admin | 8 | After Nwani confirmed the paste, announced "The naming fix is live" and resumed the paused kernel task with a new card, with no message from Nwani showing the naming task was done. Third done-too-early entry; rule 8 rewording proposed. |
