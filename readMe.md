@@ -174,10 +174,10 @@ Every time the shared setup changes, this guide changes with it (cardinal rule 1
 - **"bb":** moves the current task and its open questions to the backlog, with enough notes to pick it up later. They come back only when you ask.
 - **Handoffs:** a thread can only hold so much. Near its limit, it gets "compacted", meaning squeezed into a summary that loses exact wording.
   - Before that, the kernel plugin warns Claude. Claude hands off at the next good stopping point, or right away if kernel says so.
-  - Claude takes down any open card, saves a handoff file with everything needed to pick up the work, and has a fresh helper check it against the full conversation.
+  - Claude takes down any open card, saves a handoff file with everything needed to pick up the work, and has a fresh helper check it against the thread's saved messages. The platform keeps every message and card answer in a thread, even after Claude's own copy gets squeezed.
   - Then Claude asks on a card to move. The project's main chat starts the fresh thread from the file. The new thread keeps the first thread's name with a page number added, like "Trip plan", then "Trip plan pg.2", then "Trip plan pg.3". It also gets the latest rules.
   - The main chat itself can't move to a new chat, so it saves its own handoff file and points its memory to it.
-  - After a compaction, Claude looks up exact wording in the full conversation, not the summary.
+  - After a compaction or a handoff, Claude takes your exact words from the saved messages (the old thread's, for anything said before the handoff), not from a summary.
 - **Progress checklist:** each thread shows the current task and any paused ones.
 
 **Good to know:** Claude can't send anything to a different project. If a question belongs in another project, you'll need to ask it there yourself.
@@ -325,12 +325,12 @@ Every time the shared setup changes, this guide changes with it (cardinal rule 1
 - Upload the new file, and turn it on.
 - Check that kernel shows the new version. A new upload can take a few minutes to reach Claude.
 
-**What you'll see:** mostly nothing, because kernel talks to Claude, not to you. What it does right now (version 0.2.0):
-- **Thread size:** every time you send a message, it tells Claude how full the thread is. Threads and the main chat no longer keep their conversation on disk, so kernel keeps its own count and calls it an estimate. Compaction starts at about 400k tokens (a token is about three quarters of a word). At about 300k it tells Claude to plan a handoff to a fresh thread (cardinal rule 8).
+**What you'll see:** mostly nothing, because kernel talks to Claude, not to you. What it does right now (version 0.3.0):
+- **Thread size:** every time you send a message, it tells Claude how full the thread is. Threads and the main chat no longer keep a copy of the conversation where kernel can read it, so kernel keeps its own count and calls it an estimate. Compaction starts at about 400k tokens (a token is about three quarters of a word). At about 300k it tells Claude to hand off to a fresh thread at the next good stopping point. At about 350k it tells Claude to hand off right away (cardinal rule 8). The count is an estimate, so these can come early or late.
 - **One card at a time:** if Claude tries to post a second card while one is still open, kernel stops it. Claude has to close the first card before it can post another.
 - **Cards stay last:** if Claude posts something after an open card and then tries to stop, kernel sends it back, once, to take the card down and post it again below.
-- **The reviewer:** before each reply or card reaches you, Claude Opus checks it against all 15 cardinal rules, using the recent conversation. If it finds a break, the reply doesn't go out. Claude gets the reason and fixes the reply first. Each check adds about 8 seconds, and up to about 15.
-- **Compaction:** just before a compaction, it tells the step that writes the summary to keep your words, wordings waiting for approval, and open cards exactly as they were. Right after, it reminds Claude to look up exact wording in the full conversation, not the summary.
+- **The reviewer:** before each reply or card reaches you, Claude Opus checks it against all 15 cardinal rules, using your recent messages and Claude's recent replies and cards. It doesn't see the work behind them, like files Claude read or commands it ran. If it finds a break, the reply doesn't go out. Claude gets the reason and fixes the reply first. Each check adds about 8 seconds, and up to about 15.
+- **Compaction:** just before a compaction, it tells the step that writes the summary to keep your words, wordings waiting for approval, and open cards exactly as they were, and to end by saying where the saved messages are. Right after, it reminds Claude to take exact wording from the thread's saved messages, not the summary, and lists any open card. So this step relies on Claude following the reminder. None of these compaction steps has been seen working in a thread yet.
 
 **Good to know:**
 - It works in every project, in threads and in each project's main chat.
@@ -339,7 +339,7 @@ Every time the shared setup changes, this guide changes with it (cardinal rule 1
 - In testing, the reviewer caught all 20 rule breaks and stopped no good replies. Most of those test cases were rebuilt from past misses, so this first version is a trial. If it stops a good reply, kernel tells Claude to tell you which rule it misread.
 - If the checks ever get in the way in a thread, you can ask Claude to turn them off there.
 
-**What's behind it:** cardinal rule 7 (cards), cardinal rule 8 (handoffs) and cardinal rule 9 (backing rules with code). The plugin lives on your account at claude.ai/customize/plugins. Its code, tests and test results are in the admin project's files, in repo-redesign/kernel/.
+**What's behind it:** cardinal rule 7 (cards), cardinal rule 8 (handoffs) and cardinal rule 9 (backing rules with code). The plugin lives on your account at claude.ai/customize/plugins. Its code, tests and test results are in the admin project's files, in repo-redesign/kernel/. Each version since 0.2.0 has its own folder there (0.3.0 is in kernel/v0.3/), and kernel/README.md says what each version changed.
 
 ---
 
