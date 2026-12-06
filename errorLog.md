@@ -35,3 +35,4 @@ Misses Nwani corrected, one line each (cardinal rule 9). Check here for repeat f
 | 2026-12-06 | admin | none (gap) | Finished the pg.5 -> pg.6 handoff without linking the new thread; Nwani: "the last step of a handoff is linking the new thread". |
 | 2026-12-06 | admin | 13 | Called it unchecked whether a check after one post delays the next, though the project's own review file cites the docs saying it does. Found by Claude. |
 | 2026-12-06 | admin | 13 | Logged the readMe's "caught all 20 rule breaks" as an error, though the project's review file found it accurate for the test as scored; corrected the same day. Found by Claude. |
+| 2026-12-06 | admin | 4, 15 | Repo v3 pg.6, 23:09 UTC: asked whether a kernel file rename would trigger a test re-run, Claude narrowed the trigger to exclude only that example and its near kin, without working out the other wasteful cases (draft edits, typo fixes, reverts); Nwani (23:12): "you tunnel visioned on my example". |
